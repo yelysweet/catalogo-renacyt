@@ -15,6 +15,7 @@ import {
 } from '../data/investigadores'
 import HuellaDatos from '../components/HuellaDatos'
 import Logo from '../components/Logo'
+import fotoDirector from '../assets/creditos/canqui-flores-bernabe.webp'
 import { Marca, Palabras } from '../components/Texto'
 
 export interface Pagina {
@@ -137,7 +138,11 @@ export function construirPaginas(datos: Investigador[], goTo: GoTo, espacio = 6.
   datos.forEach((d) => d.idiomas?.forEach((i) => idiomas.set(i, (idiomas.get(i) ?? 0) + 1)))
   const idiomasOrden = [...idiomas.entries()].sort((a, b) => b[1] - a[1])
   const labs = new Map<string, number>()
-  datos.forEach((d) => d.laboratorio && labs.set(d.laboratorio, (labs.get(d.laboratorio) ?? 0) + 1))
+  // un investigador puede estar en varios laboratorios: 'Laboratorio ODIN · IICC'
+  datos.forEach((d) => d.laboratorio?.split(' · ').forEach((l) => {
+    const nombre = l.replace(/^Laboratorio /, '')
+    labs.set(nombre, (labs.get(nombre) ?? 0) + 1)
+  }))
   const ranking = datos.filter((d) => (d.cifras?.software ?? 0) > 0).sort((a, b) => (b.cifras!.software! - a.cifras!.software!))
   const maxSw = Math.max(1, ...ranking.map((d) => d.cifras!.software!))
 
@@ -486,8 +491,8 @@ export function construirPaginas(datos: Investigador[], goTo: GoTo, espacio = 6.
       ].filter((f): f is [string, string] => Boolean(f[1]))
       const cif = [
         { v: p.cifras?.software, l: 'software' },
-        { v: p.cifras?.capitulos, l: 'capítulos' },
-        { v: p.cifras?.articulos, l: 'artículos' },
+        { v: p.cifras?.capitulos, l: p.cifras?.capitulos === 1 ? 'capítulo' : 'capítulos' },
+        { v: p.cifras?.articulos, l: p.cifras?.articulos === 1 ? 'artículo' : 'artículos' },
       ].filter((c): c is { v: number; l: string } => Boolean(c.v))
       // Presupuesto de espacio: la ficha nunca debe desbordarse
       const tieneObras = (p.destacados ?? []).length > 0
@@ -595,18 +600,32 @@ export function construirPaginas(datos: Investigador[], goTo: GoTo, espacio = 6.
   /* Créditos */
   pags.push({
     key: 'creditos',
-    titulo: 'Fuentes',
-    render: () => (
-      <div className="page">
-        <div className="kicker">Fuentes y créditos</div>
-        <h2 className="h-page">Sobre este catálogo</h2>
-        <p>
-          La información de cada investigador proviene de su perfil público en CTI Vitae, la plataforma de hojas de vida
-          de CONCYTEC. Los niveles y fechas de calificación provienen de su Ficha RENACYT, enlazada desde ese perfil.
-        </p>
-        <p className="fuente"><a href="https://ctivitae.concytec.gob.pe/" target="_blank" rel="noopener noreferrer">ctivitae.concytec.gob.pe</a></p>
-        <p className="small">¿Formas parte del catálogo y falta un logro o hay un dato por corregir? Escríbenos a través de la Facultad.</p>
-        <p className="small">Diseño y desarrollo: estudiantes de Ingeniería Estadística e Informática, UNA Puno.</p>
+    titulo: 'Créditos',
+    render: (v) => (
+      <div className="page creditos">
+        <Reveal visible={v} className="kicker">Créditos</Reveal>
+        <h2 className="h-page"><Palabras texto="Dirección de Investigación" visible={v} delay={0.1} /></h2>
+        <Reveal visible={v} delay={0.25}>
+          <p className="small">Facultad de Ingeniería Estadística e Informática · Universidad Nacional del Altiplano, Puno</p>
+        </Reveal>
+        <Reveal visible={v} delay={0.35} className="director">
+          <img src={fotoDirector} alt="Fotografía de Bernabé Canqui Flores" />
+          <div>
+            <small>Director de Investigación (2026)</small>
+            <strong>Bernabé Canqui Flores</strong>
+            <a href="https://ctivitae.concytec.gob.pe/appDirectorioCTI/VerDatosInvestigador.do?id_investigador=47878" target="_blank" rel="noopener noreferrer">
+              Perfil en CTI Vitae{Icono.externo}
+            </a>
+          </div>
+        </Reveal>
+        <Reveal visible={v} delay={0.45} className="fuentes-bloque">
+          <h3 className="h-mini">Fuentes</h3>
+          <p>
+            Perfil público de cada investigador en <a href="https://ctivitae.concytec.gob.pe/" target="_blank" rel="noopener noreferrer">CTI Vitae</a> de
+            CONCYTEC; niveles y fechas de calificación según su Ficha RENACYT.
+          </p>
+          <p className="small">¿Formas parte del catálogo y falta un logro o hay un dato por corregir? Escríbenos a través de la Dirección de Investigación.</p>
+        </Reveal>
         <Folio n={P_CIERRE + 1} />
       </div>
     ),

@@ -386,3 +386,14 @@ button { font: inherit; color: inherit; }
   .scrub-label { display: none; }
 }
 .mobile-page .chapter { overflow: hidden; }
+
+/* Créditos: Dirección de Investigación */
+.director { display: flex; align-items: center; gap: 4.5cqw; margin: 5cqw 0 2cqw; padding: 4cqw; border-radius: 4cqw; background: linear-gradient(135deg, #eef4fc, #f8fafd); border: 1px solid var(--line); }
+.director img { flex: none; width: 22cqw; height: 22cqw; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 1.2cqw #fff, 0 0 0 1.6cqw var(--brand-2), 0 10px 24px -10px #1b2a5266; }
+.director div { display: flex; flex-direction: column; gap: 0.6cqw; min-width: 0; }
+.director small { font-size: max(calc(var(--m, 0) * 10.5px), 2.6cqw); color: var(--mute); font-weight: 600; }
+.director strong { font: 600 max(calc(var(--m, 0) * 14px), 5.2cqw)/1.15 var(--font-title); color: var(--ink); }
+.director a { margin-top: 1cqw; display: inline-flex; align-items: center; gap: 1.4cqw; font-size: max(calc(var(--m, 0) * 11.5px), 2.9cqw); font-weight: 700; color: var(--brand-2); text-decoration: none; }
+.director a:hover { text-decoration: underline; }
+.fuentes-bloque { margin-top: auto; }
+.fuentes-bloque a { color: var(--brand-2); font-weight: 600; }
