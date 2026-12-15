@@ -12,7 +12,8 @@ const RATIO = 0.72 // ancho / alto de cada página
 
 export default function App() {
   const { w, h } = useViewport()
-  const mobile = w < 820
+  // Celular (o pantalla baja, como un celular en horizontal): una página a la vez
+  const mobile = w < 820 || h < 520
   const [page, setPage] = useState(() => paginaDesdeHash())
   const [dir, setDir] = useState(1)
   const [sound, setSound] = useState(true)
@@ -33,7 +34,9 @@ export default function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  const pages = useMemo(() => construirPaginas(investigadores, (p) => go(p)), [go])
+  // En el celular la ficha tiene más alto disponible: se aprovecha según el tamaño de la pantalla
+  const espacioFicha = !mobile ? 6.3 : h >= 800 ? 9.5 : h >= 700 ? 7.6 : 6.3
+  const pages = useMemo(() => construirPaginas(investigadores, (p) => go(p), espacioFicha), [go, espacioFicha])
   const leaf = Math.ceil(page / 2)
   const setLeaf = (f: number) => go(f === 0 ? 0 : f * 2 - 1)
   const next = () => (mobile ? go(page + 1) : setLeaf(leaf + 1))
@@ -70,10 +73,21 @@ export default function App() {
   }, [])
 
   // Tamaño del libro según la pantalla
-  const availH = h - (mobile ? 150 : 170)
-  const availW = mobile ? w - 28 : w - 120
-  const ph = Math.max(320, Math.min(availH, (mobile ? availW : availW / 2) / RATIO, 900))
-  const pw = Math.round(ph * RATIO)
+  let pw: number
+  let ph: number
+  if (mobile) {
+    // En el celular la página usa todo el alto disponible (es más alta que en escritorio),
+    // así las letras pueden ser más grandes sin que el contenido se corte.
+    const availH = h - (h < 520 ? 104 : 136)
+    pw = Math.min(w - 20, 560)
+    ph = Math.min(availH, Math.round(pw / 0.5))
+    if (ph < pw / RATIO) pw = Math.round(ph * RATIO)
+  } else {
+    const availH = h - 170
+    const availW = w - 120
+    ph = Math.max(320, Math.min(availH, availW / 2 / RATIO, 900))
+    pw = Math.round(ph * RATIO)
+  }
 
   const etiqueta = mobile
     ? `${page + 1} / ${pages.length}`

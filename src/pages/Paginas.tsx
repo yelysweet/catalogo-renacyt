@@ -15,6 +15,7 @@ import {
 } from '../data/investigadores'
 import HuellaDatos from '../components/HuellaDatos'
 import Logo from '../components/Logo'
+import { Marca, Palabras } from '../components/Texto'
 
 export interface Pagina {
   key: string
@@ -102,7 +103,9 @@ const CAPITULOS: Record<Grupo, { n: number; titulo: string; texto: string }> = {
   },
 }
 
-export function construirPaginas(datos: Investigador[], goTo: GoTo): Pagina[] {
+/** espacio: cuántas filas de contenido caben en una ficha (más en celulares altos, donde la página es más alta) */
+export function construirPaginas(datos: Investigador[], goTo: GoTo, espacio = 6.3): Pagina[] {
+  const amplio = espacio > 6.3
   const pags: Pagina[] = []
   const grupos: Grupo[] = ['egresados', 'estudiantes']
   // Cada capítulo se ordena por la fecha en que obtuvieron el RENACYT por primera vez
@@ -167,7 +170,7 @@ export function construirPaginas(datos: Investigador[], goTo: GoTo): Pagina[] {
         <Reveal visible={v} delay={0.2} className="cover-title">
           <p>Catálogo</p>
           <h1>Investigadores RENACYT</h1>
-          <h2>formados desde el pregrado</h2>
+          <h2>formados <Marca visible={v} delay={1.6} color="rgba(245, 196, 0, .32)">desde el pregrado</Marca></h2>
         </Reveal>
         <div className="cover-foot">Edición 2026</div>
         <div className="corner-hint" aria-hidden="true" />
@@ -182,12 +185,12 @@ export function construirPaginas(datos: Investigador[], goTo: GoTo): Pagina[] {
     render: (v) => (
       <div className="page">
         <Reveal visible={v} className="kicker">Presentación</Reveal>
-        <Reveal visible={v} delay={0.1}><h2 className="h-page">Investigar no empieza al egresar</h2></Reveal>
+        <h2 className="h-page"><Palabras texto="Investigar no empieza al egresar" visible={v} delay={0.1} /></h2>
         <Reveal visible={v} delay={0.2}>
           <p className="drop">
             Este catálogo reúne a {datos.length} integrantes de nuestra Escuela Profesional, {miembros('egresados').length} egresados
             y {miembros('estudiantes').length} estudiantes, que obtuvieron su registro en RENACYT durante el pregrado. Cada uno
-            demostró, desde las aulas, que la estadística y la informática generan conocimiento científico verificable.
+            demostró, <Marca visible={v}>desde las aulas</Marca>, que la estadística y la informática generan conocimiento científico verificable.
           </p>
           <p>
             Hojea el libro para conocer su trabajo: software registrado, publicaciones, distinciones y enlaces a sus perfiles. Cada
@@ -212,7 +215,7 @@ export function construirPaginas(datos: Investigador[], goTo: GoTo): Pagina[] {
     render: (v) => (
       <div className="page">
         <Reveal visible={v} className="kicker">Contexto</Reveal>
-        <Reveal visible={v} delay={0.1}><h2 className="h-page">¿Qué es RENACYT?</h2></Reveal>
+        <h2 className="h-page"><Palabras texto="¿Qué es RENACYT?" visible={v} delay={0.1} /></h2>
         <ol className="puntos">
           {puntos.map(([t, d], i) => (
             <Reveal visible={v} delay={0.2 + i * 0.12} key={t}>
@@ -247,7 +250,7 @@ export function construirPaginas(datos: Investigador[], goTo: GoTo): Pagina[] {
     render: (v) => (
       <div className="page">
         <Reveal visible={v} className="kicker">Contenido</Reveal>
-        <Reveal visible={v} delay={0.1}><h2 className="h-page">Índice</h2></Reveal>
+        <h2 className="h-page"><Palabras texto="Índice" visible={v} delay={0.1} /></h2>
         <ul className="toc">
           {secciones.map((s, i) => (
             <motion.li key={s.t} initial={{ opacity: 0, x: -10 }} animate={v ? { opacity: 1, x: 0 } : { opacity: 0, x: -10 }} transition={{ delay: v ? 0.2 + i * 0.05 : 0 }}>
@@ -275,7 +278,7 @@ export function construirPaginas(datos: Investigador[], goTo: GoTo): Pagina[] {
       return (
         <div className="page">
           <Reveal visible={v} className="kicker">Panorama</Reveal>
-          <Reveal visible={v} delay={0.1}><h2 className="h-page">Mapa de niveles</h2></Reveal>
+          <h2 className="h-page"><Palabras texto="Mapa de niveles" visible={v} delay={0.1} /></h2>
           <p className="small">Cada estación es un nivel RENACYT. Toca un círculo para ir a su página.</p>
           <svg viewBox={`0 0 ${W} 350`} className="mapa">
             <motion.line x1="8" x2={W - 8} y1={BASE} y2={BASE} stroke="#1b2a52" strokeWidth="6" strokeLinecap="round"
@@ -332,7 +335,7 @@ export function construirPaginas(datos: Investigador[], goTo: GoTo): Pagina[] {
     render: (v) => (
       <div className="page">
         <Reveal visible={v} className="kicker">El equipo en cifras</Reveal>
-        <Reveal visible={v} delay={0.1}><h2 className="h-page">Lo que han construido juntos</h2></Reveal>
+        <h2 className="h-page"><Palabras texto="Lo que han construido juntos" visible={v} delay={0.1} /></h2>
         <div className="grandes">
           {grandes.map((g, i) => (
             <Reveal visible={v} delay={0.2 + i * 0.1} key={g.l} className="grande">
@@ -366,7 +369,7 @@ export function construirPaginas(datos: Investigador[], goTo: GoTo): Pagina[] {
     render: (v) => (
       <div className="page">
         <Reveal visible={v} className="kicker">Producción tecnológica</Reveal>
-        <Reveal visible={v} delay={0.1}><h2 className="h-page">Software registrado por investigador</h2></Reveal>
+        <h2 className="h-page"><Palabras texto="Software registrado por investigador" visible={v} delay={0.1} /></h2>
         <div className="barras">
           {ranking.map((d, i) => (
             <button key={d.id} className="barra" onClick={() => goTo(paginaPersona[d.id])}>
@@ -402,7 +405,7 @@ export function construirPaginas(datos: Investigador[], goTo: GoTo): Pagina[] {
             {cap.n}
           </motion.span>
           <Reveal visible={v} delay={0.15} className="kicker">Capítulo {cap.n}</Reveal>
-          <Reveal visible={v} delay={0.25}><h2 className="chapter-t">{cap.titulo}</h2></Reveal>
+          <h2 className="chapter-t"><Palabras texto={cap.titulo} visible={v} delay={0.25} /></h2>
           <Reveal visible={v} delay={0.35}><p className="chapter-p">{cap.texto}</p></Reveal>
           <Reveal visible={v} delay={0.45} className="chapter-count"><b>{gente.length}</b> investigadores</Reveal>
           <Folio n={P_CAP[g]} />
@@ -456,7 +459,7 @@ export function construirPaginas(datos: Investigador[], goTo: GoTo): Pagina[] {
               <span className="portrait-tag">{p.estado}</span>
             </div>
             <div className="portrait-text">
-              <Reveal visible={v} delay={0.2}><h2>{p.nombres}<br /><span>{p.apellidos}</span></h2></Reveal>
+              <h2><Palabras texto={p.nombres} visible={v} delay={0.2} /><br /><span><Palabras texto={p.apellidos} visible={v} delay={0.35} /></span></h2>
               {p.resumen && <Reveal visible={v} delay={0.3}><p className="resumen">{p.resumen}</p></Reveal>}
               {(p.laboratorio || p.area || p.ingreso) && (
                 <Reveal visible={v} delay={0.35} className="meta-lineas">
@@ -488,8 +491,8 @@ export function construirPaginas(datos: Investigador[], goTo: GoTo): Pagina[] {
       ].filter((c): c is { v: number; l: string } => Boolean(c.v))
       // Presupuesto de espacio: la ficha nunca debe desbordarse
       const tieneObras = (p.destacados ?? []).length > 0
-      const libre = (d: number) => 6.3 - filas.length - (cif.length ? 1.5 : 0) - d
-      let dist = (p.distinciones ?? []).slice(0, tieneObras ? 2 : 3)
+      const libre = (d: number) => espacio - filas.length - (cif.length ? 1.5 : 0) - d
+      let dist = (p.distinciones ?? []).slice(0, amplio ? 3 : tieneObras ? 2 : 3)
       // si no queda espacio para al menos un trabajo destacado, se muestra una distinción menos
       if (tieneObras && libre(dist.length) < 1.5 && dist.length > 1) dist = dist.slice(0, 1)
       const obras = (p.destacados ?? []).slice(0, Math.max(1, Math.min(3, Math.floor(libre(dist.length) / 1.5))))
@@ -574,11 +577,11 @@ export function construirPaginas(datos: Investigador[], goTo: GoTo): Pagina[] {
     titulo: 'Cierre',
     render: (v) => (
       <div className="page closing">
-        <Reveal visible={v}><h2 className="h-page">El siguiente nombre puede ser el tuyo</h2></Reveal>
+        <h2 className="h-page"><Palabras texto="El siguiente nombre puede ser el tuyo" visible={v} /></h2>
         <Reveal visible={v} delay={0.15}>
           <p>
             Si eres estudiante de la Escuela Profesional de Ingeniería Estadística e Informática, crea tu perfil en CTI Vitae,
-            registra tu producción y postula a RENACYT. Estos investigadores demostraron que se puede lograr desde el pregrado.
+            registra tu producción y postula a RENACYT. Estos investigadores demostraron que se puede lograr <Marca visible={v} delay={0.9}>desde el pregrado</Marca>.
           </p>
         </Reveal>
         <Reveal visible={v} delay={0.3} className="links">
