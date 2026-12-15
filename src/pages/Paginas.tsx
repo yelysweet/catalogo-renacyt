@@ -5,7 +5,9 @@ import {
   ORDEN_NIVELES,
   colorDe,
   enlaces,
+  fechaLarga,
   fotoUrl,
+  porFechaRenacyt,
   iniciales,
   nombreCompleto,
   type Grupo,
@@ -103,7 +105,8 @@ const CAPITULOS: Record<Grupo, { n: number; titulo: string; texto: string }> = {
 export function construirPaginas(datos: Investigador[], goTo: GoTo): Pagina[] {
   const pags: Pagina[] = []
   const grupos: Grupo[] = ['egresados', 'estudiantes']
-  const miembros = (g: Grupo) => datos.filter((d) => d.grupo === g)
+  // Cada capítulo se ordena por la fecha en que obtuvieron el RENACYT por primera vez
+  const miembros = (g: Grupo) => datos.filter((d) => d.grupo === g).sort(porFechaRenacyt)
   const conNivel = datos.filter((d) => d.nivel)
   const niveles = ORDEN_NIVELES.filter((n) => conNivel.some((d) => d.nivel === n))
 
@@ -411,7 +414,7 @@ export function construirPaginas(datos: Investigador[], goTo: GoTo): Pagina[] {
       titulo: `Capítulo ${cap.n} · ${cap.titulo}`,
       render: (v) => (
         <div className="page">
-          <Reveal visible={v} className="kicker">En este capítulo</Reveal>
+          <Reveal visible={v} className="kicker">En este capítulo · por fecha de RENACYT</Reveal>
           <ul className="lista">
             {gente.map((p, i) => (
               <motion.li key={p.id} initial={{ opacity: 0, x: 12 }} animate={v ? { opacity: 1, x: 0 } : { opacity: 0, x: 12 }} transition={{ delay: v ? 0.1 + i * 0.04 : 0 }}>
@@ -419,7 +422,7 @@ export function construirPaginas(datos: Investigador[], goTo: GoTo): Pagina[] {
                   <MiniFoto p={p} size="6.4cqw" />
                   <span className="lista-t">
                     <strong>{nombreCompleto(p)}</strong>
-                    <small>{p.nivel ? `Nivel ${p.nivel}` : 'Nivel por confirmar'}</small>
+                    <small>{p.nivel ? `Nivel ${p.nivel}` : 'Nivel por confirmar'} · RENACYT desde {fechaLarga(p.renacyt.primera)}</small>
                   </span>
                   <span className="toc-n">{paginaPersona[p.id]}</span>
                 </button>
@@ -473,8 +476,8 @@ export function construirPaginas(datos: Investigador[], goTo: GoTo): Pagina[] {
         ),
       })
 
+      const orcidId = p.orcid?.replace(/^https?:\/\/orcid\.org\//, '')
       const filas = [
-        ['Código RENACYT', p.codigo],
         ['Formación', p.formacion],
         ['Actualmente', p.actual],
       ].filter((f): f is [string, string] => Boolean(f[1]))
@@ -485,9 +488,11 @@ export function construirPaginas(datos: Investigador[], goTo: GoTo): Pagina[] {
       ].filter((c): c is { v: number; l: string } => Boolean(c.v))
       // Presupuesto de espacio: la ficha nunca debe desbordarse
       const tieneObras = (p.destacados ?? []).length > 0
-      const dist = (p.distinciones ?? []).slice(0, tieneObras ? 2 : 3)
-      const espacio = 8 - filas.length - (cif.length ? 1.5 : 0) - dist.length
-      const obras = (p.destacados ?? []).slice(0, Math.max(1, Math.min(3, Math.floor(espacio / 1.5))))
+      const libre = (d: number) => 6.3 - filas.length - (cif.length ? 1.5 : 0) - d
+      let dist = (p.distinciones ?? []).slice(0, tieneObras ? 2 : 3)
+      // si no queda espacio para al menos un trabajo destacado, se muestra una distinción menos
+      if (tieneObras && libre(dist.length) < 1.5 && dist.length > 1) dist = dist.slice(0, 1)
+      const obras = (p.destacados ?? []).slice(0, Math.max(1, Math.min(3, Math.floor(libre(dist.length) / 1.5))))
       pags.push({
         key: `${p.id}-ficha`,
         personaId: p.id,
@@ -512,8 +517,19 @@ export function construirPaginas(datos: Investigador[], goTo: GoTo): Pagina[] {
             )}
             <Reveal visible={v} delay={0.2}>
               <dl className="datos">
+                <div className="ids">
+                  <div><dt>Código RENACYT</dt><dd className="mono">{p.codigo}</dd></div>
+                  {orcidId && (
+                    <div>
+                      <dt>ORCID iD</dt>
+                      <dd className="mono"><a href={p.orcid} target="_blank" rel="noopener noreferrer">{orcidId}</a></dd>
+                    </div>
+                  )}
+                  <div><dt>RENACYT desde</dt><dd>{fechaLarga(p.renacyt.primera)}</dd></div>
+                  <div><dt>Registro vigente</dt><dd>{fechaLarga(p.renacyt.registro)}</dd></div>
+                </div>
                 {filas.map(([k, val]) => (
-                  <div key={k}><dt>{k}</dt><dd className={k === 'Código RENACYT' ? 'mono' : undefined}>{val}</dd></div>
+                  <div key={k}><dt>{k}</dt><dd>{val}</dd></div>
                 ))}
               </dl>
             </Reveal>
@@ -583,7 +599,7 @@ export function construirPaginas(datos: Investigador[], goTo: GoTo): Pagina[] {
         <h2 className="h-page">Sobre este catálogo</h2>
         <p>
           La información de cada investigador proviene de su perfil público en CTI Vitae, la plataforma de hojas de vida
-          de CONCYTEC. Los datos son autorreportados por cada investigador.
+          de CONCYTEC. Los niveles y fechas de calificación provienen de su Ficha RENACYT, enlazada desde ese perfil.
         </p>
         <p className="fuente"><a href="https://ctivitae.concytec.gob.pe/" target="_blank" rel="noopener noreferrer">ctivitae.concytec.gob.pe</a></p>
         <p className="small">¿Formas parte del catálogo y falta un logro o hay un dato por corregir? Escríbenos a través de la Facultad.</p>

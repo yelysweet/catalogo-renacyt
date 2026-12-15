@@ -265,3 +265,12 @@ button { font: inherit; color: inherit; }
 .mini { font-size: 2.4cqw; }
 .closing .links { margin-top: 5cqw; }
 .mapa + .small { margin: 0 0 2cqw !important; font-size: 2.5cqw; }
+
+/* Identificadores en la ficha: código RENACYT y ORCID lado a lado */
+.datos .ids { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.6cqw 5cqw; }
+.datos .ids > div { min-width: 0; }
+.datos .ids dd a { color: var(--c); text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--c) 40%, transparent); }
+.datos .ids dd a:hover { border-bottom-color: var(--c); }
+.datos .ids dd { font-size: 2.8cqw !important; white-space: nowrap; }
+.ficha .nivel-row { margin-bottom: 2.2cqw; }
+.ficha .links { padding-top: 2.4cqw; }
