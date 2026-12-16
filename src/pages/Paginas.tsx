@@ -175,7 +175,7 @@ export function construirPaginas(datos: Investigador[], goTo: GoTo, espacio = 6.
         <Reveal visible={v} delay={0.2} className="cover-title">
           <p>Catálogo</p>
           <h1>Investigadores RENACYT</h1>
-          <h2>formados <Marca visible={v} delay={1.6} color="rgba(245, 196, 0, .32)">desde el pregrado</Marca></h2>
+          <h2>formados desde pregrado</h2>
         </Reveal>
         <div className="cover-foot">Edición 2026</div>
         <div className="corner-hint" aria-hidden="true" />
@@ -194,7 +194,7 @@ export function construirPaginas(datos: Investigador[], goTo: GoTo, espacio = 6.
         <Reveal visible={v} delay={0.2}>
           <p className="drop">
             Este catálogo reúne a {datos.length} integrantes de nuestra Escuela Profesional, {miembros('egresados').length} egresados
-            y {miembros('estudiantes').length} estudiantes, que obtuvieron su registro en RENACYT durante el pregrado. Cada uno
+            y {miembros('estudiantes').length} estudiantes, que obtuvieron su registro en RENACYT desde pregrado. Cada uno
             demostró, <Marca visible={v}>desde las aulas</Marca>, que la estadística y la informática generan conocimiento científico verificable.
           </p>
           <p>
@@ -233,7 +233,7 @@ export function construirPaginas(datos: Investigador[], goTo: GoTo, espacio = 6.
         </ol>
         <Reveal visible={v} delay={0.6} className="big-stat">
           <Cuenta value={datos.length} visible={v} delay={0.6} />
-          <span>investigadores de nuestra escuela lo lograron durante el pregrado</span>
+          <span>investigadores de nuestra escuela lo lograron desde pregrado</span>
         </Reveal>
         <Folio n={2} />
       </div>
@@ -586,7 +586,7 @@ export function construirPaginas(datos: Investigador[], goTo: GoTo, espacio = 6.
         <Reveal visible={v} delay={0.15}>
           <p>
             Si eres estudiante de la Escuela Profesional de Ingeniería Estadística e Informática, crea tu perfil en CTI Vitae,
-            registra tu producción y postula a RENACYT. Estos investigadores demostraron que se puede lograr <Marca visible={v} delay={0.9}>desde el pregrado</Marca>.
+            registra tu producción y postula a RENACYT. Estos investigadores demostraron que se puede lograr desde pregrado.
           </p>
         </Reveal>
         <Reveal visible={v} delay={0.3} className="links">

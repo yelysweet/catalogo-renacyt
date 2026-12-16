@@ -1,7 +1,7 @@
 # Catálogo de Investigadores RENACYT · FINESI UNA Puno
 
 Libro digital interactivo con los egresados y estudiantes de la Facultad de Ingeniería
-Estadística e Informática que obtuvieron su registro RENACYT durante el pregrado.
+Estadística e Informática que obtuvieron su registro RENACYT desde pregrado.
 
 **Tecnologías:** React 19 · TypeScript · Vite 6 · Framer Motion · CSS 3D · Container Queries · Web Audio
 
