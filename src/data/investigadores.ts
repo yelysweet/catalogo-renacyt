@@ -255,7 +255,7 @@ export const investigadores: Investigador[] = [
       { titulo: 'ToothCheckIA: inteligencia artificial para detectar enfermedades dentales', tipo: 'Software · INDECOPI' },
       { titulo: 'DeforestAppPerú: monitoreo de deforestación en áreas naturales protegidas', tipo: 'Software · INDECOPI' },
     ],
-  },,
+  },
   {
     id: 'huaraya', apellidos: 'Huaraya Chipana', nombres: 'Junior Beltrán', grupo: 'estudiantes', estado: 'Estudiante',
     nivel: 'VII', codigo: 'P0494334', renacyt: { primera: '2026-12-01', registro: '2026-12-04' }, orcid: 'https://orcid.org/0009-0002-2494-2003',
