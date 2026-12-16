@@ -112,7 +112,6 @@ export function construirPaginas(datos: Investigador[], goTo: GoTo, espacio = 6.
   // Cada capítulo se ordena por la fecha en que obtuvieron el RENACYT por primera vez
   const miembros = (g: Grupo) => datos.filter((d) => d.grupo === g).sort(porFechaRenacyt)
   const conNivel = datos.filter((d) => d.nivel)
-  const niveles = ORDEN_NIVELES.filter((n) => conNivel.some((d) => d.nivel === n))
 
   // Numeración: se calcula antes para que índice y listas puedan enlazar.
   const P_CIFRAS = 5
