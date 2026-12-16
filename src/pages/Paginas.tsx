@@ -499,7 +499,9 @@ export function construirPaginas(datos: Investigador[], goTo: GoTo, espacio = 6.
       let dist = (p.distinciones ?? []).slice(0, amplio ? 3 : tieneObras ? 2 : 3)
       // si no queda espacio para al menos un trabajo destacado, se muestra una distinción menos
       if (tieneObras && libre(dist.length) < 1.5 && dist.length > 1) dist = dist.slice(0, 1)
-      const obras = (p.destacados ?? []).slice(0, Math.max(1, Math.min(3, Math.floor(libre(dist.length) / 1.5))))
+      // al menos un trabajo destacado, salvo en pantallas muy bajas donde no cabe
+      const minimo = libre(dist.length) >= 0.8 ? 1 : 0
+      const obras = (p.destacados ?? []).slice(0, Math.max(minimo, Math.min(3, Math.floor(libre(dist.length) / 1.5))))
       pags.push({
         key: `${p.id}-ficha`,
         personaId: p.id,
@@ -507,6 +509,14 @@ export function construirPaginas(datos: Investigador[], goTo: GoTo, espacio = 6.
         render: (v) => (
           <div className="page ficha" style={{ ['--c' as string]: color }}>
             <Reveal visible={v} className="kicker"><span style={{ color }}>{cap.titulo} · {String(idx + 1).padStart(2, '0')}</span></Reveal>
+            {/* En el celular se ve una página a la vez: esta cabecera recuerda de quién es la ficha */}
+            <div className="ficha-id">
+              <MiniFoto p={p} size="13cqw" />
+              <div>
+                <strong>{nombreCompleto(p)}</strong>
+                <small>{p.estado}{p.area ? ` · ${p.area}` : ''}</small>
+              </div>
+            </div>
             {p.nivel ? (
               <div className="nivel-row">
                 <motion.b initial={{ opacity: 0, x: 20 }} animate={v ? { opacity: 1, x: 0 } : { opacity: 0, x: 20 }} transition={{ delay: 0.15, duration: 0.7 }}>{p.nivel}</motion.b>

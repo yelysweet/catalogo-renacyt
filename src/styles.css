@@ -397,3 +397,24 @@ button { font: inherit; color: inherit; }
 .director a:hover { text-decoration: underline; }
 .fuentes-bloque { margin-top: auto; }
 .fuentes-bloque a { color: var(--brand-2); font-weight: 600; }
+
+/* ===== Celular: pasar páginas con el dedo ===== */
+.mobile-stage { touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+.mobile-drag { position: absolute; inset: 0; background: var(--paper); transform-origin: center; will-change: transform; }
+.mobile-fold { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(27, 42, 82, .28), transparent 35%, transparent 65%, rgba(27, 42, 82, .28)); }
+
+/* Cabecera de la ficha: solo en el celular, donde la ficha se ve sin el retrato al lado */
+.ficha-id { display: none; }
+.mobile-page .ficha-id {
+  display: flex; align-items: center; gap: 3.4cqw;
+  margin: 0 0 3.6cqw; padding: 2.4cqw 3cqw 2.4cqw 2.4cqw;
+  border-radius: 999px; background: color-mix(in srgb, var(--c) 9%, #fff);
+  border: 1px solid color-mix(in srgb, var(--c) 22%, transparent);
+}
+.mobile-page .ficha-id .mini { box-shadow: 0 0 0 0.8cqw #fff, 0 0 0 1.3cqw var(--c); font-size: max(12px, 3.6cqw); }
+.mobile-page .ficha-id div { display: flex; flex-direction: column; min-width: 0; }
+.mobile-page .ficha-id strong { font: 600 max(15px, 4.4cqw)/1.15 var(--font-title); color: var(--ink); }
+.mobile-page .ficha-id small { font-size: max(11.5px, 3cqw); color: var(--mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Mapa de niveles: en el celular ocupa todo el espacio libre de la página */
+.mobile-page .mapa { height: auto; flex: 1 1 auto; min-height: 0; max-height: 100%; margin: 4cqw 0 3cqw; }

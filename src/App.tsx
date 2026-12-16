@@ -35,7 +35,8 @@ export default function App() {
   }, [])
 
   // En el celular la ficha tiene más alto disponible: se aprovecha según el tamaño de la pantalla
-  const espacioFicha = !mobile ? 6.3 : h >= 800 ? 9.5 : h >= 700 ? 7.6 : 6.3
+  // (en el celular se descuenta la cabecera con la foto y el nombre)
+  const espacioFicha = !mobile ? 6.3 : h >= 800 ? 7.5 : h >= 700 ? 5.8 : 4.8
   const pages = useMemo(() => construirPaginas(investigadores, (p) => go(p), espacioFicha), [go, espacioFicha])
   const leaf = Math.ceil(page / 2)
   const setLeaf = (f: number) => go(f === 0 ? 0 : f * 2 - 1)
